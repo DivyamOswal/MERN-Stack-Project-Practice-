@@ -4,23 +4,65 @@ import { assets } from "../../assets/assets";
 
 const Sidebar = () => {
   return (
-    <div className="flex flex-col border-r border-gray-200 min-h-full pt-6">
-      <NavLink end={true} to='/admin' className={({isActive})=> `flex items-center gap-3 py-3.5 px-3 md:px-9 md:min-w-64 cursor-pointer ${isActive && "bg-primary/10 border-r-4 border-primary"}`}>
-        <img src={assets.home_icon} alt="" className="min-w-4 w-5" />
+    <div className="flex flex-col min-h-full pt-6 
+                    bg-gray-900/60 backdrop-blur-md 
+                    border-r border-gray-800">
+
+      {/* Dashboard */}
+      <NavLink
+        end={true}
+        to="/admin"
+        className={({ isActive }) =>
+          `flex items-center gap-3 py-3.5 px-3 md:px-9 md:min-w-64 cursor-pointer
+           text-gray-300 hover:bg-gray-800/40 transition-all
+           ${isActive && "bg-indigo-500/20 border-r-4 border-indigo-400 text-white"}`
+        }
+      >
+        <img src={assets.home_icon} alt="Dashboard" className="min-w-4 w-5 invert opacity-80" />
         <p className="hidden md:inline-block">Dashboard</p>
       </NavLink>
-      <NavLink to='/admin/addBlog' className={({isActive})=> `flex items-center gap-3 py-3.5 px-3 md:px-9 md:min-w-64 cursor-pointer ${isActive && "bg-primary/10 border-r-4 border-primary"}`}>
-        <img src={assets.add_icon} alt="" className="min-w-4 w-5" />
+
+      {/* Add Blog */}
+      <NavLink
+        to="/admin/addBlog"
+        className={({ isActive }) =>
+          `flex items-center gap-3 py-3.5 px-3 md:px-9 md:min-w-64 cursor-pointer
+           text-gray-300 hover:bg-gray-800/40 transition-all
+           ${isActive && "bg-indigo-500/20 border-r-4 border-indigo-400 text-white"}`
+        }
+      >
+        <img src={assets.add_icon} alt="Add Blog" className="min-w-4 w-5 invert opacity-80" />
         <p className="hidden md:inline-block">Add Blogs</p>
       </NavLink>
-      <NavLink end={true} to='/admin/listBlog' className={({isActive})=> `flex items-center gap-3 py-3.5 px-3 md:px-9 md:min-w-64 cursor-pointer ${isActive && "bg-primary/10 border-r-4 border-primary"}`}>
-        <img src={assets.list_icon} alt="" className="min-w-4 w-5" />
+
+      {/* Blog List */}
+      <NavLink
+        end={true}
+        to="/admin/listBlog"
+        className={({ isActive }) =>
+          `flex items-center gap-3 py-3.5 px-3 md:px-9 md:min-w-64 cursor-pointer
+           text-gray-300 hover:bg-gray-800/40 transition-all
+           ${isActive && "bg-indigo-500/20 border-r-4 border-indigo-400 text-white"}`
+        }
+      >
+        <img src={assets.list_icon} alt="Blog List" className="min-w-4 w-5 invert opacity-80" />
         <p className="hidden md:inline-block">Blog Lists</p>
       </NavLink>
-      <NavLink end={true} to='/admin/comments' className={({isActive})=> `flex items-center gap-3 py-3.5 px-3 md:px-9 md:min-w-64 cursor-pointer ${isActive && "bg-primary/10 border-r-4 border-primary"}`}>
-        <img src={assets.comment_icon} alt="" className="min-w-4 w-5" />
+
+      {/* Comments */}
+      <NavLink
+        end={true}
+        to="/admin/comments"
+        className={({ isActive }) =>
+          `flex items-center gap-3 py-3.5 px-3 md:px-9 md:min-w-64 cursor-pointer
+           text-gray-300 hover:bg-gray-800/40 transition-all
+           ${isActive && "bg-indigo-500/20 border-r-4 border-indigo-400 text-white"}`
+        }
+      >
+        <img src={assets.comment_icon} alt="Comments" className="min-w-4 w-5 invert opacity-80" />
         <p className="hidden md:inline-block">Comments</p>
       </NavLink>
+
     </div>
   );
 };

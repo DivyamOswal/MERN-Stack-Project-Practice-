@@ -1,77 +1,86 @@
 import React from "react";
-import Blog from "../../pages/Blog";
 import { assets } from "../../assets/assets";
 import { useAppContext } from "../../context/AppContext";
 import toast from "react-hot-toast";
 
 const CommentTableItem = ({ comment, fetchComments }) => {
-
   const { axios } = useAppContext();
   const { blog, createdAt, _id } = comment;
   const BlogDate = new Date(createdAt);
 
   // Approve Comment
-  const approveComment = async()=>{
+  const approveComment = async () => {
     try {
-      const {data} = await axios.post('/api/admin/approve-comment', {id:_id})
-      if(data.success){
-        toast.success(data.message)
-        fetchComments()
-      }else{
-        toast.error(data.message)
+      const { data } = await axios.post("/api/admin/approve-comment", { id: _id });
+      if (data.success) {
+        toast.success(data.message);
+        fetchComments();
+      } else {
+        toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message)
+      toast.error(error.message);
     }
-  }
+  };
 
   // Delete Comment
-  const deleteComment = async()=>{
+  const deleteComment = async () => {
     try {
-      const confirm = window.confirm('Are you sure you want to delete this comment')
-      if(!confirm) return
-      const {data} = await axios.post('/api/admin/delete-comment', {id:_id})
-      if(data.success){
-        toast.success(data.message)
-        fetchComments()
-      }else{
-        toast.error(data.message)
+      const confirm = window.confirm("Are you sure you want to delete this comment");
+      if (!confirm) return;
+
+      const { data } = await axios.post("/api/admin/delete-comment", { id: _id });
+      if (data.success) {
+        toast.success(data.message);
+        fetchComments();
+      } else {
+        toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message)
+      toast.error(error.message);
     }
-  }
+  };
 
   return (
-    <tr>
-      <td className="border-y pl-6 border-gray-300">
-        <b className="font-medium text-gray-600">Blog</b> : {blog.title}
+    <tr className="bg-gray-900/50 backdrop-blur-sm border-y border-gray-800">
+      <td className="pl-6 py-4 align-top">
+        <b className="font-medium text-gray-200">Blog</b> :{" "}
+        <span className="text-gray-100">{blog.title}</span>
         <br />
         <br />
-        <b className="font-medium text-gray-600">Name</b> : {comment.name}
+        <b className="font-medium text-gray-200">Name</b> :{" "}
+        <span className="text-gray-300">{comment.name}</span>
         <br />
-        <b className="font-medium text-gray-600">Comments</b> :{" "}
-        {comment.content}
+        <b className="font-medium text-gray-200">Comments</b> :{" "}
+        <span className="text-gray-300">{comment.content}</span>
       </td>
-      <td className="px-6 py-4 border-y border-gray-300 max-sm:hidden">
+
+      <td className="px-6 py-4 max-sm:hidden text-gray-400 border-y border-gray-800">
         {BlogDate.toLocaleDateString()}
       </td>
-      <td className="px-6 py-4 border-y border-gray-300">
+
+      <td className="px-6 py-4 border-y border-gray-800">
         <div className="inline-flex items-center gap-4">
-          {!comment.isApproved ? 
-            <img onClick={approveComment}
+          {!comment.isApproved ? (
+            <img
+              onClick={approveComment}
               src={assets.tick_icon}
-              className="w-5 hover:scale-110 transition-all hover:bg-green-100 cursor-pointer"
+              alt="Approve"
+              className="w-5 p-1 rounded-full bg-green-500/10 border border-green-500/40
+                         hover:bg-green-500/30 hover:scale-110 transition-all cursor-pointer"
             />
-           : 
-            <p className="text-xs border border-green-600 bg-green-100 text-green-600 rounded-full px-3 py-1">
+          ) : (
+            <p className="text-xs border border-green-500 bg-green-500/10 text-green-300 rounded-full px-3 py-1">
               Approved
             </p>
-          }
-          <img onClick={deleteComment}
+          )}
+
+          <img
+            onClick={deleteComment}
             src={assets.bin_icon}
-            className="w-5 hover:scale-110 hover:bg-red-400 hover:rounded transition-all cursor-pointer"
-            alt=""
+            alt="Delete"
+            className="w-5 p-1 rounded-full bg-red-500/10 border border-red-500/40
+                       hover:bg-red-500/30 hover:scale-110 transition-all cursor-pointer"
           />
         </div>
       </td>
